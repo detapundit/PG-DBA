@@ -77,8 +77,12 @@ pg_dumpall -U postgres --globals-only \
   
   \c retail_ops_restored
 \dn+                  -- List schemas and owners
-\dt sales.* inventory.* audit.*
+\dt sales.* inventory.* audit.*  
+
 SELECT count(*) AS customers FROM sales.customers;
+
 SELECT count(*) AS orders FROM sales.orders;
+
 SELECT count(*) AS products FROM inventory.products;
+
 ANALYZE;              -- Refresh planner statistics after bulk restore
